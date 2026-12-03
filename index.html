@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌳 Verde que Inspira - ODS 15</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f4f6f5;
+            color: #333;
+        }
+
+        /* BARRA DE NAVEGAÇÃO SUPERIOR */
+        nav {
+            background-color: #143622;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 10%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        nav .logo {
+            font-size: 22px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #2ecc71;
+        }
+
+        /* HERO SECTION (BANNER PRINCIPAL COM TEXTO SOBRE A IMAGEM) */
+        .hero-wrapper {
+            background-color: #143622;
+            padding: 25px 10% 95px 10%;
+            position: relative;
+        }
+
+        .hero-banner {
+            position: relative;
+            max-width: 1050px;
+            margin: 0 auto;
+            border-radius: 10px;
+            overflow: hidden;
+            min-height: 430px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 40px 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            background: linear-gradient(rgba(0, 0, 0, 0.58), rgba(0, 0, 0, 0.65)), url('static/floresta_1.jpg') center/cover no-repeat;
+        }
+
+        .hero-banner span.tag {
+            background-color: #27ae60;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .hero-banner h1 {
+            font-size: 38px;
+            margin-bottom: 15px;
+            max-width: 800px;
+        }
+
+        .hero-banner p {
+            max-width: 720px;
+            font-size: 17px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            color: #f0f0f0;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn-verde {
+            background-color: #2ecc71;
+            color: white;
+            padding: 12px 26px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 15px;
+            transition: background 0.3s;
+        }
+
+        .btn-verde:hover {
+            background-color: #27ae60;
+        }
+
+        .btn-branco {
+            background-color: white;
+            color: #143622;
+            padding: 12px 26px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 15px;
+            transition: background 0.3s;
+        }
+
+        .btn-branco:hover {
+            background-color: #e8e8e8;
+        }
+
+        /* 4 CAIXAS COM FOTO DE FUNDO E TEXTO EM CAIXA BRANCA */
+        .cards-destaque {
+            max-width: 1000px;
+            margin: -60px auto 50px auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .card-mini {
+            border-radius: 10px;
+            overflow: hidden;
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+            position: relative;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.3s;
+        }
+
+        .card-mini:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Imagens de fundo específicas para cada um dos 4 cards */
+        .card-florestas { background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('static/floresta_pequeno.jpg'); }
+        .card-deserto { background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('static/deserto_pequenoa.jpg'); }
+        .card-fauna { background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('static/fauna_pequena.webp'); }
+        .card-equilibrio { background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('static/equilibrio_pequeno.webp'); }
+
+        /* Caixa branca interna que envolve o texto */
+        .card-conteudo-interno {
+            background: rgba(255, 255, 255, 0.92);
+            padding: 15px 12px;
+            border-radius: 8px;
+            text-align: center;
+            width: 100%;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        .card-mini h4 {
+            font-size: 14px;
+            color: #143622;
+            margin-bottom: 6px;
+        }
+
+        .card-mini p {
+            font-size: 11px;
+            color: #555;
+            line-height: 1.4;
+        }
+
+        /* SEÇÃO VERDE: O QUE É + GRADE DE 4 CARTÕES */
+        .secao-verde {
+            background-color: #27ae60;
+            color: white;
+            padding: 75px 10%;
+        }
+
+        .container-lado-a-lado {
+            max-width: 1050px;
+            margin: 0 auto 70px auto;
+            display: flex;
+            align-items: center;
+            gap: 45px;
+        }
+
+        .container-lado-a-lado img {
+            width: 46%;
+            height: 340px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+            object-fit: cover;
+        }
+
+        .container-lado-a-lado .texto {
+            width: 54%;
+        }
+
+        .container-lado-a-lado h2 {
+            font-size: 30px;
+            margin-bottom: 18px;
+        }
+
+        .container-lado-a-lado p {
+            font-size: 16px;
+            line-height: 1.7;
+            margin-bottom: 14px;
+        }
+
+        .lista-metas {
+            margin-top: 15px;
+            list-style: none;
+        }
+
+        .lista-metas li {
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+
+        /* GRADE DE 4 CARTÕES COM IMAGENS NO TOPO */
+        .titulo-grade {
+            text-align: center;
+            max-width: 1050px;
+            margin: 0 auto 30px auto;
+        }
+
+        .titulo-grade h2 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .titulo-grade p {
+            font-size: 15px;
+            opacity: 0.9;
+        }
+
+        .grade-temas {
+            max-width: 1050px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .cartao-tema {
+            background: rgba(243, 255, 241, 0.363);
+            color: #00631e;
+            border-radius: 10px;
+            padding: 25px 18px;
+            text-align: center;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .cartao-tema img {
+            width: 100%;
+            height: 130px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 16px;
+        }
+
+        .cartao-tema h3 {
+            font-size: 17px;
+            margin-bottom: 12px;
+            color: #143622;
+        }
+
+        .cartao-tema p {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        /* SEÇÃO INTERMEDIÁRIA: COMO PODEMOS AJUDAR (TEXTO À ESQUERDA, IMAGEM À DIREITA) */
+        .secao-acoes {
+            max-width: 1050px;
+            margin: 70px auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            gap: 45px;
+        }
+
+        .secao-acoes .texto-acoes {
+            width: 55%;
+        }
+
+        .secao-acoes h2 {
+            color: #143622;
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .secao-acoes p.intro {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #444;
+        }
+
+        .grid-atitudes {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .item-atitude {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #27ae60;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .secao-acoes img {
+            width: 45%;
+            height: 360px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+        }
+
+        /* SEÇÃO INFERIOR ESCURA: CONCLUSÃO E COMPROMISSO */
+        .secao-conclusao {
+            background-color: #143622;
+            color: white;
+            padding: 65px 10%;
+            text-align: center;
+        }
+
+        .secao-conclusao-conteudo {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .secao-conclusao h2 {
+            font-size: 30px;
+            margin-bottom: 20px;
+            color: #2ecc71;
+        }
+
+        .secao-conclusao p {
+            font-size: 17px;
+            line-height: 1.8;
+            margin-bottom: 18px;
+            color: #e8f5e9;
+        }
+
+        .destaque-frase {
+            background-color: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(46, 204, 113, 0.4);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 25px;
+            font-style: italic;
+            font-size: 16px;
+        }
+
+        /* RODAPÉ */
+        footer {
+            background-color: #0d2416;
+            color: #bbb;
+            text-align: center;
+            padding: 25px;
+            font-size: 14px;
+        }
+
+        /* RESPONSIVIDADE PARA CELULAR E TABLET */
+        @media (max-width: 900px) {
+            .cards-destaque, .grade-temas {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .container-lado-a-lado, .secao-acoes {
+                flex-direction: column;
+            }
+            .container-lado-a-lado img, .container-lado-a-lado .texto,
+            .secao-acoes img, .secao-acoes .texto-acoes {
+                width: 100%;
+            }
+            .grid-atitudes {
+                grid-template-columns: 1fr;
+            }
+            nav ul {
+                display: none;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .cards-destaque, .grade-temas {
+                grid-template-columns: 1fr;
+            }
+            .hero-banner h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- MENU SUPERIOR -->
+    <nav>
+        <div class="logo">🌳 Verde que Inspira</div>
+        <ul>
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#sobre">O que é a ODS 15</a></li>
+            <li><a href="#temas">Pilares e Desafios</a></li>
+            <li><a href="#ajudar">Como Ajudar</a></li>
+            <li><a href="#conclusao">Conclusão</a></li>
+        </ul>
+    </nav>
+
+    <!-- BANNER PRINCIPAL (HERO) -->
+    <div class="hero-wrapper" id="inicio">
+        <div class="hero-banner">
+            <span class="tag">Agenda 2030 • ONU</span>
+            <h1>🌳 A vida terrestre precisa de você!</h1>
+            <p>Preservar a natureza vai muito além de proteger árvores e animais isolados; é o pilar central da ODS 15, 
+                que busca cuidar da complexa rede de vida terrestre que sustenta todos nós. Cada floresta mantida em pé, 
+                cada solo recuperado e cada espécie protegida garantem o equilíbrio do clima, a pureza do ar e a manutenção 
+                da biodiversidade. Ao abraçar as metas da ODS 15 e escolher preservar, assumimos o compromisso de respeitar 
+                os limites do planeta e assegurar que as futuras gerações também possam viver em um mundo saudável, verde e sustentável.
+                
+            </p>
+            <div class="hero-buttons">
+                <a href="#sobre" class="btn-verde">Conhecer a ODS 15 ➔</a>
+                <a href="#ajudar" class="btn-branco">Ver como ajudar ➔</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4 CAIXAS COM FOTO DE FUNDO E CAIXA BRANCA PARA O TEXTO -->
+    <div class="cards-destaque">
+        <div class="card-mini card-florestas">
+            <div class="card-conteudo-interno">
+                <h4>Florestas Vivas</h4>
+                <p>Proteção, recuperação e manejo sustentável das florestas e ecossistemas.
+                    Garantir a proteção integral, a recuperação contínua e o manejo sustentável 
+                    de todas as florestas e ecossistemas verdes do planeta, preservando a biodiversidade 
+                    e o clima.</p>
+            </div>
+        </div>
+        <div class="card-mini card-deserto">
+            <div class="card-conteudo-interno">
+                <h4>Combate à Desertificação</h4>
+                <p> Combater a desertificação e restaurar terras e solos degradados, 
+                 especialmente aqueles afetados por secas severas, inundações e
+                 pelo uso inadequado dos recursos naturais, é uma prioridade urgente.
+                </p>
+            </div>
+        </div>
+        <div class="card-mini card-fauna">
+            <div class="card-conteudo-interno">
+                <h4>Fauna Protegida</h4>
+                <p>Adotar ações urgentes e eficazes para deter a destruição dos habitats naturais,
+                     combater a caça ilegal e erradicar o tráfico de animais silvestres é indispensável
+                      para salvar espécies ameaçadas de extinção, poque cada animal desempenha um papel 
+                      único no equilíbrio dos ecossistemas.</p>
+            </div>
+        </div>
+        <div class="card-mini card-equilibrio">
+            <div class="card-conteudo-interno">
+                <h4>Equilíbrio Global</h4>
+                <p>Integrar os valores da biodiversidade e dos ecossistemas no planejamento e na tomada de 
+                    decisões em todas as esferas é fundamental para alcançar o equilíbrio global do planeta. 
+                    </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SEÇÃO VERDE: O QUE É + GRADE DE 4 CARTÕES -->
+    <div class="secao-verde" id="sobre">
+        
+        <!-- BLOCO IMAGEM À ESQUERDA E TEXTO À DIREITA -->
+        <div class="container-lado-a-lado">
+            <img src="static/floresta_4.webp" alt="Natureza e meio ambiente">
+            <div class="texto">
+                <h2>🌎 O QUE É A ODS 15?</h2>
+                <p>
+                    A <strong>ODS 15 (Vida Terrestre)</strong> é o 15º dos 17 Objetivos de Desenvolvimento 
+                    Sustentável da ONU, focado em proteger, recuperar e promover o uso sustentável dos ecossistemas 
+                    terrestres. Ele busca frear o desmatamento, combater a desertificação, reverter a degradação do
+                    solo e deter a perda de biodiversidade. 
+                </p>
+                <p>
+                    Ela busca garantir que os animais, as plantas, os solos e as florestas possam 
+                    continuar existindo em equilíbrio, combatendo o desmatamento e a desertificação 
+                    em todo o mundo.
+                </p>
+                <ul class="lista-metas">
+                    <li>✔️ <strong>Foco:</strong> Conservação da biodiversidade e dos habitats naturais.</li>
+                    <li>✔️ <strong>Abrangência:</strong> Florestas, montanhas, zonas áridas e solos férteis.</li>
+                    <li>✔️ <strong>Compromisso:</strong> Garantir um planeta saudável para as futuras gerações.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- GRADE DE 4 CARTÕES COM IMAGENS NO TOPO -->
+        <div class="titulo-grade" id="temas">
+            <h2>Pilares e Desafios da Vida Terrestre</h2>
+            <p>Entenda por que cada parte da natureza é fundamental e quais ameaças enfrentamos hoje</p>
+        </div>
+
+        <div class="grade-temas">
+            <div class="cartao-tema">
+                <img src="static/floresta_3.jpg" alt="Floresta preservada">
+                <h3>🌳 A Importância das Florestas</h3>
+                <p>
+                    As florestas são fundamentais para a vida no planeta. Elas ajudam a regular o clima, 
+                    protegem o solo contra erosões, abrigam milhares de espécies de animais e plantas e 
+                    contribuem diretamente para o equilíbrio ambiental e a qualidade do ar.
+                </p>
+            </div>
+
+            <div class="cartao-tema">
+                <img src="static/animais_da_floresta_1.jpg" alt="Animais da floresta">
+                <h3>🐆 Animais em Extinção</h3>
+                <p>
+                    Muitos animais estão ameaçados de extinção por causa do desmatamento, das queimadas, 
+                    da caça ilegal e da destruição de seus habitats. No Brasil, espécies como a onça-pintada, 
+                    o mico-leão-dourado, a arara-azul e o tamanduá-bandeira precisam de proteção urgente.
+                </p>
+            </div>
+
+            <div class="cartao-tema">
+                <img src="static/biodiversidade_1.jpg" alt="Diversidade de plantas e animais">
+                <h3>🌱 A Biodiversidade</h3>
+                <p>
+                    Biodiversidade é a variedade de seres vivos existentes no planeta, incluindo animais, 
+                    plantas, fungos e microrganismos. Cada ser vivo possui uma função importante na natureza; 
+                    quando uma espécie desaparece, todo o equilíbrio do ecossistema é prejudicado.
+                </p>
+            </div>
+
+            <div class="cartao-tema">
+                <img src="static/desmatamento_1.webp" alt="Desmatamento de florestas">
+                <h3>⚠️ Os Perigos Atuais</h3>
+                <p>
+                    A natureza enfrenta graves problemas causados pelas atividades humanas: desmatamento 
+                    das florestas, queimadas e incêndios, caça ilegal de animais, poluição do solo e do ar, 
+                    além das mudanças climáticas e da destruição contínua dos habitats.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SEÇÃO EXTRA: COMO PODEMOS AJUDAR (TEXTO À ESQUERDA, IMAGEM À DIREITA) -->
+    <div class="secao-acoes" id="ajudar">
+        <div class="texto-acoes">
+            <h2>🤝 COMO PODEMOS AJUDAR?</h2>
+            <p class="intro">
+                Todos nós podemos contribuir diariamente para proteger a vida terrestre e apoiar 
+                as metas da ODS 15. Veja atitudes simples que transformam o meio ambiente:
+            </p>
+
+            <div class="grid-atitudes">
+                <div class="item-atitude">
+                    <strong>🌱 Plante e cuide:</strong> Plante árvores nativas e cuide das plantas e áreas verdes do seu bairro.
+                </div>
+                <div class="item-atitude">
+                    <strong>🌳 Economize papel:</strong> Evite o desperdício de papel e dê preferência a materiais reciclados.
+                </div>
+                <div class="item-atitude">
+                    <strong>♻️ Recicle o lixo:</strong> Separe corretamente os resíduos recicláveis para evitar a poluição do solo.
+                </div>
+                <div class="item-atitude">
+                    <strong>🔥 Evite queimadas:</strong> Nunca provoque queimadas em matas, terrenos baldios ou lixo.
+                </div>
+                <div class="item-atitude">
+                    <strong>🐆 Proteja a fauna:</strong> Respeite os animais silvestres e denuncie a caça ou o tráfico ilegal.
+                </div>
+                <div class="item-atitude">
+                    <strong>💚 Preserve as matas:</strong> Ajude a conscientizar outras pessoas sobre a preservação das florestas.
+                </div>
+            </div>
+        </div>
+
+        <img src="static/preservacao.jpg" alt="Pessoas protegendo a natureza">
+    </div>
+
+    <!-- SEÇÃO FINAL ESCURA: CONCLUSÃO -->
+    <div class="secao-conclusao" id="conclusao">
+        <div class="secao-conclusao-conteudo">
+            <h2>✨ CONCLUSÃO</h2>
+            <p>
+                A ODS 15 mostra que proteger as florestas, os animais e o solo é essencial 
+                para o equilíbrio do planeta. Preservar a natureza é dever de 
+                todos: pequenas atitudes diárias garantem um futuro mais verde e sustentável!
+            </p>
+
+            <div class="destaque-frase">
+                "Proteger a biodiversidade e as nossas florestas hoje é garantir que a Terra continue a ser a nossa casa amanhã."
+            </div>
+        </div>
+    </div>
+
+    <!-- RODAPÉ -->
+    <footer>
+        <p>ODS 15: Vida Terrestre 🌳 | Desenvolvido para conscientização ambiental</p>
+    </footer>
+
+</body>
+</html>
