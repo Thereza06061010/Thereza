@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>🌳 Verde que Inspira - ODS 15</title>
 
+    <!-- IMPORTAÇÃO DAS FONTES DO GOOGLE FONTS (LOBSTER + MARTIAN MONO + ROBOTO SERIF) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Martian+Mono:wght@700&family=Roboto+Serif:ital,opsz,wght@0,8..144,400;0,8..144,700;1,8..144,400&display=swap" rel="stylesheet">
+
     <style>
         * {
             margin: 0;
@@ -17,12 +22,24 @@
         }
 
         body {
-            font-family: Arial, Helvetica, sans-serif;
+            font-family: 'Roboto Serif', serif; /* TEXTOS EM ROBOTO SERIF */
             background-color: #f4f6f5;
             color: #333;
         }
 
-        /* BARRA DE NAVEGAÇÃO SUPERIOR */
+        /* TÍTULOS EM LOBSTER */
+        h1, h2 {
+            font-family: 'Lobster', cursive;
+            letter-spacing: 1px;
+            font-weight: normal;
+        }
+
+        /* SUBTÍTULOS EM MARTIAN MONO */
+        h3, h4, .tag {
+            font-family: 'Martian Mono', monospace;
+        }
+
+        /* BARRA DE NAVEGAÇÃO SUPERIOR (FONTE GEORGIA) */
         nav {
             background-color: #143622;
             color: white;
@@ -34,6 +51,7 @@
             top: 0;
             z-index: 100;
             box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            font-family: Georgia, 'Times New Roman', serif;
         }
 
         nav .logo {
@@ -42,6 +60,7 @@
             display: flex;
             align-items: center;
             gap: 8px;
+            font-family: Georgia, 'Times New Roman', serif;
         }
 
         nav ul {
@@ -53,9 +72,10 @@
         nav ul li a {
             color: white;
             text-decoration: none;
-            font-size: 14px;
+            font-size: 15px;
             font-weight: bold;
             transition: color 0.3s;
+            font-family: Georgia, 'Times New Roman', serif;
         }
 
         nav ul li a:hover {
@@ -99,7 +119,7 @@
         }
 
         .hero-banner h1 {
-            font-size: 38px;
+            font-size: 42px;
             margin-bottom: 15px;
             max-width: 800px;
         }
@@ -128,6 +148,7 @@
             font-weight: bold;
             font-size: 15px;
             transition: background 0.3s;
+            font-family: 'Martian Mono', monospace;
         }
 
         .btn-verde:hover {
@@ -143,6 +164,7 @@
             font-weight: bold;
             font-size: 15px;
             transition: background 0.3s;
+            font-family: 'Martian Mono', monospace;
         }
 
         .btn-branco:hover {
@@ -164,7 +186,7 @@
         .card-mini {
             border-radius: 10px;
             overflow: hidden;
-            height: 220px;
+            min-height: 230px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -180,13 +202,11 @@
             transform: translateY(-5px);
         }
 
-        /* Imagens de fundo específicas para cada um dos 4 cards */
         .card-florestas { background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('static/floresta_pequeno.jpg'); }
         .card-deserto { background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('static/deserto_pequenoa.jpg'); }
         .card-fauna { background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('static/fauna_pequena.webp'); }
         .card-equilibrio { background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('static/equilibrio_pequeno.webp'); }
 
-        /* Caixa branca interna que envolve o texto */
         .card-conteudo-interno {
             background: rgba(255, 255, 255, 0.92);
             padding: 15px 12px;
@@ -197,7 +217,7 @@
         }
 
         .card-mini h4 {
-            font-size: 14px;
+            font-size: 13px;
             color: #143622;
             margin-bottom: 6px;
         }
@@ -236,7 +256,7 @@
         }
 
         .container-lado-a-lado h2 {
-            font-size: 30px;
+            font-size: 36px;
             margin-bottom: 18px;
         }
 
@@ -256,7 +276,6 @@
             font-size: 15px;
         }
 
-        /* GRADE DE 4 CARTÕES COM IMAGENS NO TOPO */
         .titulo-grade {
             text-align: center;
             max-width: 1050px;
@@ -264,13 +283,14 @@
         }
 
         .titulo-grade h2 {
-            font-size: 28px;
+            font-size: 36px;
             margin-bottom: 8px;
         }
 
         .titulo-grade p {
             font-size: 15px;
-            opacity: 0.9;
+            opacity: 0.95;
+            font-family: 'Martian Mono', monospace;
         }
 
         .grade-temas {
@@ -282,7 +302,7 @@
         }
 
         .cartao-tema {
-            background: rgba(243, 255, 241, 0.363);
+            background: rgba(243, 255, 241, 0.9);
             color: #00631e;
             border-radius: 10px;
             padding: 25px 18px;
@@ -302,7 +322,7 @@
         }
 
         .cartao-tema h3 {
-            font-size: 17px;
+            font-size: 15px;
             margin-bottom: 12px;
             color: #143622;
         }
@@ -314,7 +334,7 @@
             margin-bottom: 10px;
         }
 
-        /* SEÇÃO INTERMEDIÁRIA: COMO PODEMOS AJUDAR (TEXTO À ESQUERDA, IMAGEM À DIREITA) */
+        /* SEÇÃO DE AÇÕES (COM DUAS IMAGENS GRANDES À DIREITA) */
         .secao-acoes {
             max-width: 1050px;
             margin: 70px auto;
@@ -325,12 +345,12 @@
         }
 
         .secao-acoes .texto-acoes {
-            width: 55%;
+            width: 52%;
         }
 
         .secao-acoes h2 {
             color: #143622;
-            font-size: 28px;
+            font-size: 36px;
             margin-bottom: 15px;
         }
 
@@ -357,15 +377,165 @@
             line-height: 1.5;
         }
 
-        .secao-acoes img {
-            width: 45%;
-            height: 360px;
-            object-fit: cover;
-            border-radius: 12px;
-            box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+        .secao-acoes-imagens {
+            width: 48%;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
         }
 
-        /* SEÇÃO INFERIOR ESCURA: CONCLUSÃO E COMPROMISSO */
+        .secao-acoes-imagens img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.18);
+            transition: transform 0.3s;
+        }
+
+        .secao-acoes-imagens img:hover {
+            transform: scale(1.02);
+        }
+
+        /* NOVA SEÇÃO: PARTICIPE */
+        .secao-participe {
+            background-color: #e9f2ec;
+            padding: 65px 10%;
+            border-top: 1px solid #d5e5da;
+        }
+
+        .container-participe {
+            max-width: 1050px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .box-formulario {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+        }
+
+        .box-formulario h2 {
+            color: #143622;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .box-formulario p {
+            color: #555;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .campo-form {
+            margin-bottom: 15px;
+        }
+
+        .campo-form label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            color: #143622;
+            margin-bottom: 6px;
+            font-family: 'Martian Mono', monospace;
+        }
+
+        .campo-form input,
+        .campo-form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .campo-form input:focus,
+        .campo-form textarea:focus {
+            border-color: #27ae60;
+        }
+
+        .campo-form textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn-enviar-acao {
+            width: 100%;
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            padding: 13px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-family: 'Martian Mono', monospace;
+        }
+
+        .btn-enviar-acao:hover {
+            background-color: #1e8449;
+        }
+
+        .mural-acoes h3 {
+            color: #143622;
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .lista-mural {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            max-height: 420px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+
+        .card-acao-mural {
+            background: white;
+            padding: 16px 20px;
+            border-radius: 10px;
+            border-left: 5px solid #2ecc71;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+        }
+
+        .card-acao-topo {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .card-acao-autor {
+            font-weight: bold;
+            color: #143622;
+            font-size: 15px;
+            font-family: 'Martian Mono', monospace;
+        }
+
+        .card-acao-data {
+            font-size: 12px;
+            color: #888;
+            font-family: 'Martian Mono', monospace;
+        }
+
+        .card-acao-mural p {
+            font-size: 14px;
+            color: #444;
+            line-height: 1.5;
+        }
+
+        /* SEÇÃO FINAL ESCURA: CONCLUSÃO */
         .secao-conclusao {
             background-color: #143622;
             color: white;
@@ -379,7 +549,7 @@
         }
 
         .secao-conclusao h2 {
-            font-size: 30px;
+            font-size: 36px;
             margin-bottom: 20px;
             color: #2ecc71;
         }
@@ -399,6 +569,7 @@
             margin-top: 25px;
             font-style: italic;
             font-size: 16px;
+            font-family: 'Roboto Serif', serif;
         }
 
         /* RODAPÉ */
@@ -408,9 +579,10 @@
             text-align: center;
             padding: 25px;
             font-size: 14px;
+            font-family: 'Martian Mono', monospace;
         }
 
-        /* RESPONSIVIDADE PARA CELULAR E TABLET */
+        /* RESPONSIVIDADE */
         @media (max-width: 900px) {
             .cards-destaque, .grade-temas {
                 grid-template-columns: repeat(2, 1fr);
@@ -419,10 +591,14 @@
                 flex-direction: column;
             }
             .container-lado-a-lado img, .container-lado-a-lado .texto,
-            .secao-acoes img, .secao-acoes .texto-acoes {
+            .secao-acoes img, .secao-acoes .texto-acoes,
+            .secao-acoes-imagens {
                 width: 100%;
             }
-            .grid-atitudes {
+            .secao-acoes-imagens img {
+                height: 220px;
+            }
+            .grid-atitudes, .container-participe {
                 grid-template-columns: 1fr;
             }
             nav ul {
@@ -435,7 +611,7 @@
                 grid-template-columns: 1fr;
             }
             .hero-banner h1 {
-                font-size: 28px;
+                font-size: 32px;
             }
         }
     </style>
@@ -450,6 +626,7 @@
             <li><a href="#sobre">O que é a ODS 15</a></li>
             <li><a href="#temas">Pilares e Desafios</a></li>
             <li><a href="#ajudar">Como Ajudar</a></li>
+            <li><a href="#participe">Sua Ação</a></li>
             <li><a href="#conclusao">Conclusão</a></li>
         </ul>
     </nav>
@@ -464,11 +641,10 @@
                 cada solo recuperado e cada espécie protegida garantem o equilíbrio do clima, a pureza do ar e a manutenção 
                 da biodiversidade. Ao abraçar as metas da ODS 15 e escolher preservar, assumimos o compromisso de respeitar 
                 os limites do planeta e assegurar que as futuras gerações também possam viver em um mundo saudável, verde e sustentável.
-                
             </p>
             <div class="hero-buttons">
                 <a href="#sobre" class="btn-verde">Conhecer a ODS 15 ➔</a>
-                <a href="#ajudar" class="btn-branco">Ver como ajudar ➔</a>
+                <a href="#participe" class="btn-branco">Compartilhar minha ação ➔</a>
             </div>
         </div>
     </div>
@@ -487,10 +663,9 @@
         <div class="card-mini card-deserto">
             <div class="card-conteudo-interno">
                 <h4>Combate à Desertificação</h4>
-                <p> Combater a desertificação e restaurar terras e solos degradados, 
+                <p>Combater a desertificação e restaurar terras e solos degradados, 
                  especialmente aqueles afetados por secas severas, inundações e
-                 pelo uso inadequado dos recursos naturais, é uma prioridade urgente.
-                </p>
+                 pelo uso inadequado dos recursos naturais, é uma prioridade urgente.</p>
             </div>
         </div>
         <div class="card-mini card-fauna">
@@ -498,7 +673,7 @@
                 <h4>Fauna Protegida</h4>
                 <p>Adotar ações urgentes e eficazes para deter a destruição dos habitats naturais,
                      combater a caça ilegal e erradicar o tráfico de animais silvestres é indispensável
-                      para salvar espécies ameaçadas de extinção, poque cada animal desempenha um papel 
+                      para salvar espécies ameaçadas de extinção, porque cada animal desempenha um papel 
                       único no equilíbrio dos ecossistemas.</p>
             </div>
         </div>
@@ -506,20 +681,17 @@
             <div class="card-conteudo-interno">
                 <h4>Equilíbrio Global</h4>
                 <p>Integrar os valores da biodiversidade e dos ecossistemas no planejamento e na tomada de 
-                    decisões em todas as esferas é fundamental para alcançar o equilíbrio global do planeta. 
-                    </p>
+                    decisões em todas as esferas é fundamental para alcançar o equilíbrio global do planeta.</p>
             </div>
         </div>
     </div>
 
     <!-- SEÇÃO VERDE: O QUE É + GRADE DE 4 CARTÕES -->
     <div class="secao-verde" id="sobre">
-        
-        <!-- BLOCO IMAGEM À ESQUERDA E TEXTO À DIREITA -->
         <div class="container-lado-a-lado">
             <img src="static/floresta_4.webp" alt="Natureza e meio ambiente">
             <div class="texto">
-                <h2>🌎 O QUE É A ODS 15?</h2>
+                <h2>🌎 O que é a ODS 15?</h2>
                 <p>
                     A <strong>ODS 15 (Vida Terrestre)</strong> é o 15º dos 17 Objetivos de Desenvolvimento 
                     Sustentável da ONU, focado em proteger, recuperar e promover o uso sustentável dos ecossistemas 
@@ -539,7 +711,6 @@
             </div>
         </div>
 
-        <!-- GRADE DE 4 CARTÕES COM IMAGENS NO TOPO -->
         <div class="titulo-grade" id="temas">
             <h2>Pilares e Desafios da Vida Terrestre</h2>
             <p>Entenda por que cada parte da natureza é fundamental e quais ameaças enfrentamos hoje</p>
@@ -588,48 +759,88 @@
         </div>
     </div>
 
-    <!-- SEÇÃO EXTRA: COMO PODEMOS AJUDAR (TEXTO À ESQUERDA, IMAGEM À DIREITA) -->
+    <!-- SEÇÃO EXTRA: COMO PODEMOS AJUDAR -->
     <div class="secao-acoes" id="ajudar">
         <div class="texto-acoes">
-            <h2>🤝 COMO PODEMOS AJUDAR?</h2>
+            <h2>🤝 Como podemos ajudar?</h2>
             <p class="intro">
                 Todos nós podemos contribuir diariamente para proteger a vida terrestre e apoiar 
-                as metas da ODS 15. Veja atitudes simples que transformam o meio ambiente:
+                as metas que a ODS 15 planeja. Veja atitudes simples que transformam o nosso meio ambiente:
             </p>
 
             <div class="grid-atitudes">
                 <div class="item-atitude">
-                    <strong>🌱 Plante e cuide:</strong> Plante árvores nativas e cuide das plantas e áreas verdes do seu bairro.
+                    <strong>🌱 Plante e cuide:</strong> Plantar árvores e cuidar da natureza são atitudes muito importantes
+                     para proteger o meio ambiente. As árvores ajudam a purificar o ar, oferecem abrigo e alimento para os 
+                     animais e contribuem para o equilíbrio do planeta.
                 </div>
                 <div class="item-atitude">
-                    <strong>🌳 Economize papel:</strong> Evite o desperdício de papel e dê preferência a materiais reciclados.
+                    <strong>🌳 Economize papel:</strong> Economizar papel é uma atitude simples que ajuda a preservar o meio ambiente.
+                     Ao utilizar os dois lados da folha, evitar desperdícios e reutilizar papéis sempre que possível, contribuímos para 
+                     diminuir o corte de árvores.
                 </div>
                 <div class="item-atitude">
-                    <strong>♻️ Recicle o lixo:</strong> Separe corretamente os resíduos recicláveis para evitar a poluição do solo.
+                    <strong>♻️ Recicle o lixo:</strong> Reciclar o lixo é uma forma de ajudar a preservar o meio ambiente.
+                     Separar os resíduos em lixeiras adequadas, como papel, plástico, vidro e metal, permite que esses materiais
+                      sejam reutilizados.
                 </div>
                 <div class="item-atitude">
-                    <strong>🔥 Evite queimadas:</strong> Nunca provoque queimadas em matas, terrenos baldios ou lixo.
+                    <strong>🔥 Evite queimadas:</strong> Evitar queimadas é muito importante para proteger o meio ambiente. O fogo
+                     destrói florestas, prejudica os animais, polui o ar e pode causar a perda de muitas plantas.
                 </div>
                 <div class="item-atitude">
-                    <strong>🐆 Proteja a fauna:</strong> Respeite os animais silvestres e denuncie a caça ou o tráfico ilegal.
+                    <strong>🐆 Proteja a fauna:</strong> Proteger a fauna é muito importante para preservar os animais e manter o 
+                    equilíbrio da natureza. Devemos respeitar os animais, evitar a caça ilegal e combater o tráfico de animais silvestres.
                 </div>
                 <div class="item-atitude">
-                    <strong>💚 Preserve as matas:</strong> Ajude a conscientizar outras pessoas sobre a preservação das florestas.
+                    <strong>💚 Preserve as matas:</strong> Preservar as matas é essencial para proteger a natureza e garantir a sobrevivência
+                     de muitos animais e plantas. As florestas ajudam a manter o ar puro e equilibrar o clima.
                 </div>
             </div>
         </div>
 
-        <img src="static/preservacao.jpg" alt="Pessoas protegendo a natureza">
+        <div class="secao-acoes-imagens">
+            <img src="static/pessoas_protegendo.avif" alt="Ação de preservação 1">
+            <img src="static/pessoas_ajudando a natureza.avif" alt="Ação de preservação 2">
+        </div>
+    </div>
+
+    <!-- SEÇÃO: O QUE VOCÊ FAZ PARA AJUDAR? -->
+    <div class="secao-participe" id="participe">
+        <div class="container-participe">
+            
+            <div class="box-formulario">
+                <h2>💚 O que você faz para ajudar?</h2>
+                <p>Conte para nós e para a comunidade qual atitude ou iniciativa você pratica no seu dia a dia para proteger a natureza e a vida terrestre!</p>
+                
+                <form id="form-acao">
+                    <div class="campo-form">
+                        <label for="nome-usuario">Seu Nome</label>
+                        <input type="text" id="nome-usuario" placeholder="Ex: João Pedro" required>
+                    </div>
+                    <div class="campo-form">
+                        <label for="texto-acao">Sua Atitude Sustentável</label>
+                        <textarea id="texto-acao" placeholder="Ex: Eu separo o lixo reciclável em casa e cuido de plantas nativas na minha calçada..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-enviar-acao">Publicar no Mural 🌱</button>
+                </form>
+            </div>
+
+            <div class="mural-acoes">
+                <h3>🌿 Mural de Atitudes da Comunidade</h3>
+                <div class="lista-mural" id="lista-mural"></div>
+            </div>
+
+        </div>
     </div>
 
     <!-- SEÇÃO FINAL ESCURA: CONCLUSÃO -->
     <div class="secao-conclusao" id="conclusao">
         <div class="secao-conclusao-conteudo">
-            <h2>✨ CONCLUSÃO</h2>
+            <h2>✨ Conclusão </h2>
             <p>
-                A ODS 15 mostra que proteger as florestas, os animais e o solo é essencial 
-                para o equilíbrio do planeta. Preservar a natureza é dever de 
-                todos: pequenas atitudes diárias garantem um futuro mais verde e sustentável!
+                O futuro do nosso planeta depende das escolhas que fazemos hoje. Proteger a 
+                biodiversidade é garantir que a Terra permaneça sendo um lar vibrante, seguro e verde para todos.
             </p>
 
             <div class="destaque-frase">
@@ -641,7 +852,87 @@
     <!-- RODAPÉ -->
     <footer>
         <p>ODS 15: Vida Terrestre 🌳 | Desenvolvido para conscientização ambiental</p>
+        <p>Meu primeiro site - RIO POMBA Valley</p>
     </footer>
+
+    <!-- SCRIPT PARA O FORMULÁRIO E O MURAL -->
+    <script>
+        const formAcao = document.getElementById('form-acao');
+        const listaMural = document.getElementById('lista-mural');
+
+        const acoesIniciais = [
+            {
+                nome: "Fernanda Silva",
+                data: "Exemplo",
+                texto: "Eu evito o uso de sacolas plásticas no mercado e sempre levo minha ecobag de pano."
+            },
+            {
+                nome: "Beatriz Leal",
+                data: "Exemplo",
+                texto: "Plantei mudas de árvores frutíferas no quintal de casa para atrair pássaros e ajudar o verde."
+            }
+        ];
+
+        let acoesSalvas = JSON.parse(localStorage.getItem('acoes_ods15')) || acoesIniciais;
+
+        function renderizarMural() {
+            listaMural.innerHTML = '';
+
+            acoesSalvas.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'card-acao-mural';
+
+                const topo = document.createElement('div');
+                topo.className = 'card-acao-topo';
+
+                const autor = document.createElement('span');
+                autor.className = 'card-acao-autor';
+                autor.textContent = '🌿 ' + item.nome;
+
+                const data = document.createElement('span');
+                data.className = 'card-acao-data';
+                data.textContent = item.data;
+
+                const mensagem = document.createElement('p');
+                mensagem.textContent = item.texto;
+
+                topo.appendChild(autor);
+                topo.appendChild(data);
+                card.appendChild(topo);
+                card.appendChild(mensagem);
+
+                listaMural.appendChild(card);
+            });
+        }
+
+        formAcao.addEventListener('submit', function(evento) {
+            evento.preventDefault();
+
+            const nomeInput = document.getElementById('nome-usuario');
+            const textoInput = document.getElementById('texto-acao');
+
+            const nome = nomeInput.value.trim();
+            const texto = textoInput.value.trim();
+
+            if (nome && texto) {
+                const hoje = new Date();
+                const dataFormatada = hoje.toLocaleDateString('pt-BR');
+
+                acoesSalvas.unshift({
+                    nome: nome,
+                    data: dataFormatada,
+                    texto: texto
+                });
+
+                localStorage.setItem('acoes_ods15', JSON.stringify(acoesSalvas));
+
+                renderizarMural();
+                formAcao.reset();
+            }
+        });
+
+        renderizarMural();
+    </script>
 
 </body>
 </html>
